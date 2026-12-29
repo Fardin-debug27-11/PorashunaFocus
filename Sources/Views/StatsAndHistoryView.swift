@@ -55,6 +55,26 @@ struct StatsAndHistoryView: View {
                     .padding(.vertical, 8)
                 }
 
+                if !viewModel.subjectBreakdown.isEmpty {
+                    Section("By Subject") {
+                        ForEach(viewModel.subjectBreakdown) { item in
+                            HStack {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(item.subject)
+                                        .font(.subheadline.weight(.semibold))
+                                    Text("\(item.sessionsCount) session\(item.sessionsCount == 1 ? "" : "s")")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Text(DurationFormatter.humanReadable(from: item.totalSeconds, includeSeconds: false))
+                                    .font(.subheadline.weight(.bold).monospacedDigit())
+                                    .foregroundStyle(viewModel.mode.accentColor)
+                            }
+                        }
+                    }
+                }
+
                 Section("Completed Sessions") {
                     if viewModel.sessions.isEmpty {
                         VStack(spacing: 8) {

@@ -146,6 +146,19 @@ final class StudyTimerViewModel: ObservableObject {
         }
     }
 
+    var subjectBreakdown: [SubjectStudySummary] {
+        var grouped: [String: (seconds: Int, count: Int)] = [:]
+        for session in sessions where session.mode == .focus {
+            let key = session.subjectTag.trimmingCharacters(in: .whitespacesAndNewlines)
+            let name = key.isEmpty ? "General Study" : key
+            let current = grouped[name] ?? (0, 0)
+            grouped[name] = (current.seconds + session.durationSeconds, current.count + 1)
+        }
+        return grouped
+            .map { SubjectStudySummary(id: $0.key, subject: $0.key, totalSeconds: $0.value.seconds, sessionsCount: $0.value.count) }
+            .sorted { $0.totalSeconds > $1.totalSeconds }
+    }
+
     // MARK: - Controls
     func toggleStartPause() {
         if isRunning {

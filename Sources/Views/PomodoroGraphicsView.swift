@@ -17,28 +17,39 @@ struct PomodoroGraphicCanvas: View {
                 GrowingSproutGraphic(progress: progress, accentColor: accentColor, isRunning: isRunning)
             case .hourglass:
                 SandHourglassGraphic(progress: progress, accentColor: accentColor, isRunning: isRunning)
+            case .candle:
+                StudyCandleGraphic(progress: progress, accentColor: accentColor, isRunning: isRunning)
             case .orbit:
                 StudyOrbitRingGraphic(progress: progress, accentColor: accentColor, isRunning: isRunning)
             }
 
             VStack(spacing: 4) {
                 Text(timeText)
-                    .font(.system(size: style == .hourglass ? 40 : 48, weight: .bold, design: .rounded))
+                    .font(.system(size: (style == .hourglass || style == .candle) ? 40 : 48, weight: .bold, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(style == .tomato ? Color.white : Color.primary)
                     .shadow(color: style == .tomato ? .black.opacity(0.25) : .clear, radius: 4, y: 2)
-                    .offset(y: style == .sprout ? 56 : (style == .hourglass ? 82 : (style == .tomato ? 14 : 0)))
+                    .offset(y: textOffsetY)
 
                 Text(subtitleText)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(style == .tomato ? Color.white.opacity(0.9) : Color.secondary)
                     .textCase(.uppercase)
                     .tracking(1.2)
-                    .offset(y: style == .sprout ? 54 : (style == .hourglass ? 80 : (style == .tomato ? 14 : 0)))
+                    .offset(y: textOffsetY - 2)
             }
         }
         .frame(width: 260, height: 260)
         .animation(.easeInOut(duration: 0.45), value: progress)
+    }
+
+    private var textOffsetY: CGFloat {
+        switch style {
+        case .sprout: return 56
+        case .hourglass, .candle: return 82
+        case .tomato: return 14
+        case .orbit: return 0
+        }
     }
 }
 
@@ -407,6 +418,108 @@ struct StudyOrbitRingGraphic: View {
                     x: cos(angle.radians) * radius,
                     y: sin(angle.radians) * radius
                 )
+        }
+    }
+}
+
+// MARK: - 5. Warm Study Candle Graphic
+
+struct StudyCandleGraphic: View {
+    let progress: Double
+    let accentColor: Color
+    let isRunning: Bool
+
+    @State private var flicker = false
+
+    var body: some View {
+        let remaining = max(0.12, 1.0 - progress)
+        let candleHeight = CGFloat(remaining * 108)
+        let baseTopY: CGFloat = 56
+        let candleTopY = baseTopY - candleHeight
+
+        ZStack {
+            // Subtle progress aura ring
+            Circle()
+                .stroke(accentColor.opacity(0.14), lineWidth: 6)
+                .frame(width: 244, height: 244)
+
+            Circle()
+                .trim(from: 0, to: max(0.01, progress))
+                .stroke(Color.orange.opacity(0.55), style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+                .frame(width: 244, height: 244)
+
+            // Candle holder plate
+            RoundedRectangle(cornerRadius: 8)
+                .fill(Color.primary.opacity(0.75))
+                .frame(width: 112, height: 12)
+                .offset(y: baseTopY + 6)
+
+            // Candle wax body
+            RoundedRectangle(cornerRadius: 12)
+                .fill(
+                    LinearGradient(
+                        colors: [Color(red: 0.99, green: 0.94, blue: 0.84), Color(red: 0.94, green: 0.84, blue: 0.68)],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                )
+                .frame(width: 68, height: candleHeight)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(Color.orange.opacity(0.22), lineWidth: 1)
+                )
+                .offset(y: baseTopY - candleHeight / 2)
+
+            // Melted wax pool at top edge
+            Ellipse()
+                .fill(Color(red: 1.0, green: 0.90, blue: 0.72))
+                .frame(width: 64, height: 14)
+                .offset(y: candleTopY + 3)
+
+            // Wick
+            RoundedRectangle(cornerRadius: 1.5)
+                .fill(Color.primary.opacity(0.85))
+                .frame(width: 3, height: 14)
+                .offset(y: candleTopY - 6)
+
+            // Warm halo & animated flame
+            ZStack {
+                Circle()
+                    .fill(
+                        RadialGradient(
+                            colors: [Color.orange.opacity(isRunning ? 0.42 : 0.20), Color.clear],
+                            center: .center,
+                            startRadius: 4,
+                            endRadius: flicker && isRunning ? 56 : 46
+                        )
+                    )
+                    .frame(width: 112, height: 112)
+
+                Ellipse()
+                    .fill(
+                        LinearGradient(
+                            colors: [Color.yellow, Color.orange, accentColor],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+                    .frame(width: 22, height: isRunning && flicker ? 36 : 32)
+                    .scaleEffect(x: isRunning && flicker ? 0.94 : 1.04, y: 1.0)
+                    .shadow(color: .orange.opacity(0.55), radius: 10)
+
+                Ellipse()
+                    .fill(Color.white.opacity(0.85))
+                    .frame(width: 9, height: 14)
+                    .offset(y: 4)
+            }
+            .offset(y: candleTopY - 26)
+        }
+        .offset(y: -30)
+        .onAppear {
+            withAnimation(.easeInOut(duration: 0.55).repeatForever(autoreverses: true)) {
+                flicker = true
+            }
         }
     }
 }

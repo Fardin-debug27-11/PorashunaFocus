@@ -5,13 +5,15 @@ Porashuna (পড়াশুনা) er jonno banano ekta clean, native iOS **Po
 ## Features
 - **Keep Screen Awake (Never Sleep):** `ScreenAwakeManager` (`UIApplication.shared.isIdleTimerDisabled = true`) diye app open thaka ba timer chola kalin iPhone screen off hobe na.
 - **Calls Only, Others Silent (Focus Guard):** Built-in `AppIntents` (`SetFocusFilterIntent`) + step-by-step **iOS Focus Mode & Shortcuts Automation** guide jate app open korlei sob notification silent hoye jay, sudhu **phone call** asbe.
-- **4 Animated Pomodoro Graphics:**
+- **5 Animated Pomodoro Graphics:**
   1. **Classic Tomato** (breathing red tomato + radial progress)
   2. **Growing Plant** (stem → leaves → blooming flower as session progresses)
   3. **Sand Hourglass** (flowing sand from top bulb to bottom bulb)
-  4. **Study Orbit Ring** (minimal ring with tick marks + orbiting dot)
+  4. **Study Candle** (melting wax body + glowing flickering flame)
+  5. **Study Orbit Ring** (minimal ring with tick marks + orbiting dot)
 - **Live Study Time Tracker:** Real-time **Studied Today** (seconds porjonto live count) + **All-Time Study Time**.
-- **Session Counter & History:** Today's completed sessions, Daily Goal bar, cycle dots (`● ● ○ ○`), Study Streak, 7-day SwiftUI `Charts` bar chart, ebong completed session history (`UserDefaults` persisted).
+- **Session Counter, Subject Stats & History:** Today's completed sessions, Daily Goal bar, cycle dots (`● ● ○ ○`), Study Streak, 7-day SwiftUI `Charts` bar chart, **By Subject** breakdown, ebong completed session history (`UserDefaults` persisted).
+- **App Icon Included:** Built-in 1024×1024 `AppIcon.png` in `Resources/Assets.xcassets`.
 - **Presets & Audio Alerts:** 25/5, 50/10, 15/3, 90/20 presets, custom durations, subject tag, completion chime (`AVAudioSession`), haptics, ar local notifications.
 
 ## Project Structure

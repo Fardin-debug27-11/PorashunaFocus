@@ -71,7 +71,7 @@ struct ContentView: View {
             .navigationTitle("Porashuna Focus")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem(placement: .navigationBarLeading) {
                     HStack(spacing: 6) {
                         Image(systemName: "book.fill")
                             .foregroundStyle(viewModel.mode.accentColor)
@@ -79,7 +79,7 @@ struct ContentView: View {
                             .font(.subheadline.weight(.medium))
                     }
                 }
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
                         showFocusSheet = true
                     } label: {
@@ -92,7 +92,7 @@ struct ContentView: View {
                 NavigationStack {
                     FocusSetupGuideView()
                         .toolbar {
-                            ToolbarItem(placement: .topBarTrailing) {
+                            ToolbarItem(placement: .navigationBarTrailing) {
                                 Button("Done") { showFocusSheet = false }
                             }
                         }
@@ -222,33 +222,35 @@ struct ContentView: View {
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.secondary)
 
-            HStack(spacing: 10) {
-                ForEach(PomodoroGraphicStyle.allCases) { style in
-                    let isSelected = viewModel.settings.selectedGraphic == style
-                    Button {
-                        withAnimation(.spring(response: 0.35)) {
-                            viewModel.settings.selectedGraphic = style
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(PomodoroGraphicStyle.allCases) { style in
+                        let isSelected = viewModel.settings.selectedGraphic == style
+                        Button {
+                            withAnimation(.spring(response: 0.35)) {
+                                viewModel.settings.selectedGraphic = style
+                            }
+                        } label: {
+                            VStack(spacing: 6) {
+                                Image(systemName: style.icon)
+                                    .font(.title3)
+                                Text(style.title)
+                                    .font(.caption2.weight(.semibold))
+                            }
+                            .frame(width: 72)
+                            .padding(.vertical, 12)
+                            .background(
+                                isSelected ? viewModel.mode.accentColor.opacity(0.14) : Color(.secondarySystemBackground),
+                                in: RoundedRectangle(cornerRadius: 14)
+                            )
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 14)
+                                    .stroke(isSelected ? viewModel.mode.accentColor : Color.clear, lineWidth: 1.5)
+                            )
+                            .foregroundStyle(isSelected ? viewModel.mode.accentColor : .primary)
                         }
-                    } label: {
-                        VStack(spacing: 6) {
-                            Image(systemName: style.icon)
-                                .font(.title3)
-                            Text(style.title)
-                                .font(.caption2.weight(.semibold))
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
-                        .background(
-                            isSelected ? viewModel.mode.accentColor.opacity(0.14) : Color(.secondarySystemBackground),
-                            in: RoundedRectangle(cornerRadius: 14)
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 14)
-                                .stroke(isSelected ? viewModel.mode.accentColor : Color.clear, lineWidth: 1.5)
-                        )
-                        .foregroundStyle(isSelected ? viewModel.mode.accentColor : .primary)
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
             }
         }

@@ -49,6 +49,7 @@ enum PomodoroGraphicStyle: String, CaseIterable, Identifiable, Codable {
     case tomato
     case sprout
     case hourglass
+    case candle
     case orbit
 
     var id: String { rawValue }
@@ -58,6 +59,7 @@ enum PomodoroGraphicStyle: String, CaseIterable, Identifiable, Codable {
         case .tomato: return "Tomato"
         case .sprout: return "Plant"
         case .hourglass: return "Hourglass"
+        case .candle: return "Candle"
         case .orbit: return "Orbit"
         }
     }
@@ -67,6 +69,7 @@ enum PomodoroGraphicStyle: String, CaseIterable, Identifiable, Codable {
         case .tomato: return "circle.inset.filled"
         case .sprout: return "leaf.fill"
         case .hourglass: return "hourglass"
+        case .candle: return "flame.fill"
         case .orbit: return "sparkles"
         }
     }
@@ -163,6 +166,13 @@ struct DailyStudySummary: Identifiable {
     let id: String
     let date: Date
     let dayLabel: String
+    let totalSeconds: Int
+    let sessionsCount: Int
+}
+
+struct SubjectStudySummary: Identifiable {
+    let id: String
+    let subject: String
     let totalSeconds: Int
     let sessionsCount: Int
 }
