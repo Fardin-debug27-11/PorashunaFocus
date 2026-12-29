@@ -1,0 +1,25 @@
+{
+  "name": "Porashuna Focus",
+  "short_name": "Porashuna",
+  "description": "Study Pomodoro timer with screen wake lock, 5 animated graphics, live study time & session tracking.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111114",
+  "theme_color": "#e64c3c",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
